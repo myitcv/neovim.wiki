@@ -18,6 +18,8 @@ For this section we use [`github.com/myitcv/neovim/example`](https://github.com/
 
 'An indication to what?' I hear. 
 
-If you look at lines [19](https://github.com/myitcv/neovim/blob/master/example/example.go#L19) and [25](https://github.com/myitcv/neovim/blob/master/example/example.go#L25) from `example.go`, you will notice calls to two methods not defined in `example.go`. These methods are defined in `gen_example.go`. `gen_example.go` is the result of running the (as yet incomplete) `neovim-plugin-code-generator` (name will change, don't worry). This tool scans the plugin package for exported methods on the plugin type, `Example`, and exported types that don't directly implement `neovim.Plugin`. 
+If you look at lines [19](https://github.com/myitcv/neovim/blob/master/example/example.go#L19) and [25](https://github.com/myitcv/neovim/blob/master/example/example.go#L25) from `example.go`, you will notice calls to two methods not defined in `example.go`. These methods are defined in `gen_example.go`. `gen_example.go` is the result of running the (as yet incomplete) `neovim-plugin-code-generator` (name will change, don't worry). This tool scans a plugin package and generates code according to the following rules:
 
-What is not seen from the document
+* Exported struct types that do not directly implement `neovim.Plugin` are code generated to support asynchronous notification via channel of that type. See [`newBufCreateSub`](https://github.com/myitcv/neovim/blob/master/example/gen_example.go#L9)
+* Exported methods on the plugin type, (`example.Example` in this case), are code generated to either `neovim.AsyncDecoder` or `neovim.SyncDecoder`s that call that method according to the return type. A return type of `error` will generate both; `(**, error, error)` will generate only a `neovim.SyncDecoder`
+
