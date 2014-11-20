@@ -23,3 +23,6 @@ If you look at lines [19](https://github.com/myitcv/neovim/blob/master/example/e
 * Exported struct types that do not directly implement `neovim.Plugin` are code generated to support asynchronous notification via channel of that type. See [`newBufCreateSub`](https://github.com/myitcv/neovim/blob/master/example/gen_example.go#L9)
 * Exported methods on the plugin type, (`example.Example` in this case), are code generated to either `neovim.AsyncDecoder` or `neovim.SyncDecoder`s that call that method according to the return type. A return type of `error` will generate both; `(**, error, error)` will generate only a `neovim.SyncDecoder`
 
+## The missing piece in the puzzle
+
+
