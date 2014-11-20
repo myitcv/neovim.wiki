@@ -26,3 +26,9 @@ If you look at lines [19](https://github.com/myitcv/neovim/blob/master/example/e
 ## The missing piece in the puzzle
 
 
+----------
+
+Go there will be one plugin per host.... but this will be the compiled result of a number of Go plugins
+The host will be hosted in user space
+The plugins compiled into it
+Not sure how we'll generate the manifest for now... but could be something init() related... or running the plugin host in a special mode
