@@ -36,7 +36,7 @@ Details TBC on this part.
 * Once the plugin manager is installed, new plugins can be installed via `neovim-go-plugin-manager github.com/myitcv/neovim/example`
 * This step generates and compiles a plugin host from the list of installed plugins as well as a single manifest that represents the union of all the plugin manifests
 
-## Running Neovim with `github.com/myitcv/neovim/example`
+## Getting up and running
 
 * Ensure you have Go `>= 1.3` 
 * Build Neovim from the `go-plugin-support` branch of `git@github.com:myitcv/neovim-editor.git`
