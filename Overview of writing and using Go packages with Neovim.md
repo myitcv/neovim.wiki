@@ -1,3 +1,5 @@
+## threading !!!!!!!!!!!!!!
+
 ## Writing a package
 
 1. Go plugins are regular Go package. Let's use [`github.com/myitcv/neovim/example`](http://godoc.org/github.com/myitcv/neovim/example)([code](https://github.com/myitcv/neovim/blob/master/example/example.go)) as an example of one such package
