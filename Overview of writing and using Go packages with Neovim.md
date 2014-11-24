@@ -65,7 +65,7 @@ Now launch `nvim`. Observe the logging to `/tmp/neovim_go_plugin_host`. And also
 ## TODO
 
 * Finish code generator for user plugins (i.e. the bit that generates `github.com/myitcv/neovim/example/gen_example.go`
-* Write generator for plugin manifest (i.e. the bit that generates the call to `remote#host#RegisterPlugin` see above); this will represents the union of all the plugins compiled into the plugin host
+* Write generator for plugin manifest (i.e. the bit that generates the call to `remote#host#RegisterPlugin` see above); this will represent the union of all the plugins compiled into the plugin host
 * Finish `neovim-go-plugin-manager`; lots of work needed here
 * Tidy up ALL code, `go vet` etc
 
