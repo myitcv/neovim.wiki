@@ -38,6 +38,8 @@ Details TBC on this part.
 
 ## Getting up and running
 
+The following instructions will enable you to use the very boring `github.com/myitcv/neovim/example` plugin
+
 * Ensure you have Go `>= 1.3` 
 * Build Neovim from the `go-plugin-support` branch of `git@github.com:myitcv/neovim-editor.git`
 * Ensure `nvim` is on your path
@@ -49,7 +51,7 @@ go get github.com/myitcv/neovim/cmd/neovim-go-plugin-manager
 $GOPATH/bin/neovim-go-plugin-manager github.com/myitcv/neovim/example
 ```
 
-Add the following to the bottom of your `.nvimrc`:
+Add the following to the bottom of your `.nvimrc` (`neovim-go-plugin-manager` will ultimately manager this step for you):
 
 ```vim
 call remote#host#RegisterPlugin('go', "", [
@@ -57,6 +59,8 @@ call remote#host#RegisterPlugin('go', "", [
  \ { 'type': 'autocmd', 'name': 'BufCreate', 'sync': 0, 'opts': {} }
  \ ])
 ```
+
+Now launch `nvim`. Observe the logging to `/tmp/neovim_go_plugin_host`. And also try and execute `:echo GetANumber()`
 
 ## TODO
 
