@@ -1,21 +1,39 @@
-## Overview
+## Writing a package
 
-* Go plugins are regular Go package. Let's use [`github.com/myitcv/neovim/example`](http://godoc.org/github.com/myitcv/neovim/example)([code](https://github.com/myitcv/neovim/blob/master/example/example.go)) as an example of one such package
-* Plugin writers `import github.com/myitcv/neovim` into their package
-* A plugin package contains a number of types `P` that implement the `neovim.Plugin` interface. [`example.Example`](https://github.com/myitcv/neovim/blob/master/example/example.go#L8) is one such type
-* A plugin can define asynchronous and synchronous endpoints
-* Any methods defined on `P` with the signature `func(**) (**, error, error)` are defined to be synchronous; [`example.GetANumber`](https://github.com/myitcv/neovim/blob/master/example/example.go#L42) is one such example
-* Any methods defined on `P` with the signature `func(**) (error)` are defined to be asynchronous
-* Any exported types in the plugin's package that do not directly implement `neovim.Plugin` are defined to be asynchronous channel endpoints; [`example.BufCreate`](https://github.com/myitcv/neovim/blob/master/example/example.go#L38-L40) is one such example
-* Once these methods and types are defined, the plugin writer uses the provided code generator (not yet complete) to generate MSGPACK decoders, encoders and helper types/functions; the contents of [`gen_example.go`](https://github.com/myitcv/neovim/blob/master/example/gen_example.go) provide an example of the output from this generator step
-* In the `Init` method, the plugin writer registers the sync/async handlers; here we register [`GetANumber`](https://github.com/myitcv/neovim/blob/master/example/example.go#L17) and [`BufCreate`](https://github.com/myitcv/neovim/blob/master/example/example.go#L23)
-* The plugin writer publishes his/her package
+1. Go plugins are regular Go package. Let's use [`github.com/myitcv/neovim/example`](http://godoc.org/github.com/myitcv/neovim/example)([code](https://github.com/myitcv/neovim/blob/master/example/example.go)) as an example of one such package
+2. Plugin writers `import github.com/myitcv/neovim` into their package
+3. A plugin package contains a number of types `P` that implement the `neovim.Plugin` interface. [`example.Example`](https://github.com/myitcv/neovim/blob/master/example/example.go#L8) is one such type
+4. A plugin can define asynchronous and synchronous endpoints
+5. Any methods defined on `P` with the signature `func(**) (**, error, error)` are defined to be synchronous; [`example.GetANumber`](https://github.com/myitcv/neovim/blob/master/example/example.go#L42) is one such example
+6. Any methods defined on `P` with the signature `func(**) (error)` are defined to be asynchronous
+7. Any exported types in the plugin's package that do not directly implement `neovim.Plugin` are defined to be asynchronous channel endpoints; [`example.BufCreate`](https://github.com/myitcv/neovim/blob/master/example/example.go#L38-L40) is one such example
+8. Once these methods and types are defined, the plugin writer uses the provided code generator (not yet complete) to generate MSGPACK decoders, encoders and helper types/functions; the contents of [`gen_example.go`](https://github.com/myitcv/neovim/blob/master/example/gen_example.go) provide an example of the output from this generator step
+9. In the `Init` method, the plugin writer registers the sync/async handlers; here we register [`GetANumber`](https://github.com/myitcv/neovim/blob/master/example/example.go#L17) and [`BufCreate`](https://github.com/myitcv/neovim/blob/master/example/example.go#L23)
+10. The plugin writer publishes his/her package
+
+Step 9 above needs to be enhanced so that the plugin writer can define how these endpoints get used. This definition would ultimately result in a plugin manifest similar to:
+
+```vim
+call remote#host#RegisterPlugin('go', "", [
+ \ { 'type': 'function', 'name': 'GetANumber', 'sync': 1, 'opts': {} },
+ \ { 'type': 'autocmd', 'name': 'BufCreate', 'sync': 0, 'opts': {} }
+ \ ])
+```
+
+Details TBC on this part.
+
+## Using a package
+
+* Plugins will be discovered via some central repository, details currently being worked out in https://github.com/neovim/neovim/issues/247
+* A user of a Go plugin must have the Go toolset (`>= 1.3`, to be confirmed) installed
+* The user will, as a one off, need to install the very poorly named `neovim-go-plugin-manager` via: `go get 
 
 ## TODO
 
 * Finish code generator for user plugins (i.e. the bit that generates `github.com/myitcv/neovim/example/gen_example.go`
-* Write generator for plugin manifest (i.e. the bit that generates the call to `remote#host#RegisterPlugin`); this will represents the union of all the plugins compiled into the plugin host
-* Tidy up code
+* Write generator for plugin manifest (i.e. the bit that generates the call to `remote#host#RegisterPlugin` see above); this will represents the union of all the plugins compiled into the plugin host
+* Build in support to `neovim-go-plugin-manager` to ensure it builds a prop
+* Tidy up ALL code
 
 ## Notes
 
