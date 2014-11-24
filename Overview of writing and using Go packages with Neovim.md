@@ -1,4 +1,8 @@
-## threading !!!!!!!!!!!!!!
+## Overview of the `neovim` package
+
+* All API methods are supported (in fact `neovim` is in large part code generated from the output of `nvim --api-info`)
+* Plugins use a `neovim.Client` to communicate with the connected Neovim instance
+* This client can be used safely from multiple go-routines
 
 ## Writing a package
 
@@ -37,7 +41,11 @@ Details TBC on this part.
 * Finish code generator for user plugins (i.e. the bit that generates `github.com/myitcv/neovim/example/gen_example.go`
 * Write generator for plugin manifest (i.e. the bit that generates the call to `remote#host#RegisterPlugin` see above); this will represents the union of all the plugins compiled into the plugin host
 * Finish `neovim-go-plugin-manager`; lots of work needed here
-* Tidy up ALL code
+* Tidy up ALL code, `go vet` etc
+
+## Questions
+
+* How to order (or otherwise) async notifications; at the moment even if the notifications are produced in order, there is no guarantee they will be received in order
 
 ## Notes
 
