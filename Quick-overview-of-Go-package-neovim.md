@@ -26,7 +26,8 @@ Details TBC on this part.
 
 * Plugins will be discovered via some central repository, details currently being worked out in https://github.com/neovim/neovim/issues/247
 * A user of a Go plugin must have the Go toolset (`>= 1.3`, to be confirmed) installed
-* The user will, as a one off, need to install the very poorly named `neovim-go-plugin-manager` via: `go get 
+* The user will, as a one off, need to install the very poorly named `neovim-go-plugin-manager` via: `go get github.com/myitcv/neovim/cmd/neovim-go-plugin-manager`
+* Once installed, new plugins can be installed via 
 
 ## TODO
 
@@ -38,3 +39,4 @@ Details TBC on this part.
 ## Notes
 
 * Package will move to `github.com/neovim/go/nvim` once more mature
+* Plugin manager only needs to caputre name and link to github
