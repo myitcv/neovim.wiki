@@ -28,7 +28,7 @@ call remote#host#RegisterPlugin('go', "", [
 
 Details TBC on this part.
 
-## Using a package
+## Installing a plugin package
 
 * Plugins will be discovered via some central repository, details currently being worked out in https://github.com/neovim/neovim/issues/247
 * A user of a Go plugin must have the Go toolset (`>= 1.3`, to be confirmed) installed
