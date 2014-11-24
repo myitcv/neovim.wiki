@@ -27,13 +27,14 @@ Details TBC on this part.
 * Plugins will be discovered via some central repository, details currently being worked out in https://github.com/neovim/neovim/issues/247
 * A user of a Go plugin must have the Go toolset (`>= 1.3`, to be confirmed) installed
 * The user will, as a one off, need to install the very poorly named `neovim-go-plugin-manager` via: `go get github.com/myitcv/neovim/cmd/neovim-go-plugin-manager`
-* Once installed, new plugins can be installed via 
+* Once the plugin manager is installed, new plugins can be installed via `neovim-go-plugin-manager github.com/myitcv/neovim/example`
+* This step generates and compiles a plugin host from the list of installed plugins. The plugin manager also creates a union of all the plugin manifests
 
 ## TODO
 
 * Finish code generator for user plugins (i.e. the bit that generates `github.com/myitcv/neovim/example/gen_example.go`
 * Write generator for plugin manifest (i.e. the bit that generates the call to `remote#host#RegisterPlugin` see above); this will represents the union of all the plugins compiled into the plugin host
-* Build in support to `neovim-go-plugin-manager` to ensure it builds a prop
+* Finish `neovim-go-plugin-manager`; lots of work needed here
 * Tidy up ALL code
 
 ## Notes
