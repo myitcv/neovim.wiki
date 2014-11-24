@@ -39,4 +39,5 @@ Details TBC on this part.
 ## Notes
 
 * Package will move to `github.com/neovim/go/nvim` once more mature
-* Plugin manager only needs to caputre name and link to github
+* At present extra tooling is required to use Go plugins, to recompile the plugin host; this may not always be the case but is the most practical solution for now
+* As Go plugins are simply Go packages, a plugin repository (or similar) need only give the location of the package, e.g. `github.com/myitcv/neovim/example`
