@@ -34,7 +34,29 @@ Details TBC on this part.
 * A user of a Go plugin must have the Go toolset (`>= 1.3`, to be confirmed) installed
 * The user will, as a one off, need to install the very poorly named `neovim-go-plugin-manager` via: `go get github.com/myitcv/neovim/cmd/neovim-go-plugin-manager`
 * Once the plugin manager is installed, new plugins can be installed via `neovim-go-plugin-manager github.com/myitcv/neovim/example`
-* This step generates and compiles a plugin host from the list of installed plugins. The plugin manager also creates a union of all the plugin manifests
+* This step generates and compiles a plugin host from the list of installed plugins as well as a single manifest that represents the union of all the plugin manifests
+
+## Running Neovim with `github.com/myitcv/neovim/example`
+
+* Ensure you have Go `>= 1.3` 
+* Build Neovim from the `go-plugin-support` branch of `git@github.com:myitcv/neovim-editor.git`
+* Ensure `nvim` is on your path
+* ... then:
+
+```bash
+mkdir -p $HOME/.nvim/plugins/go
+go get github.com/myitcv/neovim/cmd/neovim-go-plugin-manager
+$GOPATH/bin/neovim-go-plugin-manager github.com/myitcv/neovim/example
+```
+
+Add the following to the bottom of your `.nvimrc`:
+
+```vim
+call remote#host#RegisterPlugin('go', "", [
+ \ { 'type': 'function', 'name': 'GetANumber', 'sync': 1, 'opts': {} },
+ \ { 'type': 'autocmd', 'name': 'BufCreate', 'sync': 0, 'opts': {} }
+ \ ])
+```
 
 ## TODO
 
