@@ -1,8 +1,9 @@
 ## Overview of the `neovim` package
 
 * All API methods are supported (in fact `neovim` is in large part code generated from the output of `nvim --api-info`)
-* Plugins use a `neovim.Client` to communicate with the connected Neovim instance
+* Plugins use a `neovim.Client` to communicate with their host Neovim instance
 * This client can be used safely from multiple go-routines
+* Plugins will be compiled into a single plugin host
 
 ## Writing a package
 
