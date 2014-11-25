@@ -47,7 +47,7 @@ The following instructions will enable you to use the very boring `github.com/my
 * ... then:
 
 ```bash
-mkdir -p $HOME/.nvim/plugins/go
+mkdir -p $HOME/.nvim/rplugin/go
 go get github.com/myitcv/neovim/cmd/neovim-go-plugin-manager
 $GOPATH/bin/neovim-go-plugin-manager github.com/myitcv/neovim/example
 ```
