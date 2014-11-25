@@ -52,7 +52,7 @@ go get github.com/myitcv/neovim/cmd/neovim-go-plugin-manager
 $GOPATH/bin/neovim-go-plugin-manager github.com/myitcv/neovim/example
 ```
 
-Add the following to the bottom of your `.nvimrc` (`neovim-go-plugin-manager` will, in time, manage this step for you):
+Add the following to the bottom of your `.nvimrc` (the plugin binding (not yet complete), in conjunction with `:UpdateRemotePlugins` will, in time, manage this step for you):
 
 ```vim
 call remote#host#RegisterPlugin('go', "", [
