@@ -5,6 +5,8 @@
 * This client can be used safely from multiple go-routines
 * Plugins will be compiled into a single plugin host
 
+_&#42; with the exception of a couple listed in the [TODO]_
+
 ## Writing a package
 
 1. Go plugins are regular Go packages. Let's use [`github.com/myitcv/neovim/example`](http://godoc.org/github.com/myitcv/neovim/example)([code](https://github.com/myitcv/neovim/blob/master/example/example.go)) as an example of one such package
