@@ -4,12 +4,12 @@ See http://godoc.org/github.com/myitcv/neovim
 
 ## Overview of the `neovim` package
 
-* All API methods&#42; are supported (in fact `neovim` is in large part code generated from the output of `nvim --api-info`)
+* All API methods<sup>1</sup> are supported (in fact `neovim` is in large part code generated from the output of `nvim --api-info`)
 * Plugins use a `neovim.Client` to communicate with their host Neovim instance
 * This client can be used safely from multiple go-routines
 * Plugins will be compiled into a single plugin host
 
-_&#42; with the exception of a couple listed in the [TODO](TODO)_
+_<sup>1</sup> with the exception of a couple listed in the [TODO](TODO)_
 
 ## Writing a package
 
