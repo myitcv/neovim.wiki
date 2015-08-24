@@ -5,7 +5,7 @@
 * This client can be used safely from multiple go-routines
 * Plugins will be compiled into a single plugin host
 
-_&#42; with the exception of a couple listed in the [TODO]_
+_&#42; with the exception of a couple listed in the [TODO](TODO)_
 
 ## Writing a package
 
