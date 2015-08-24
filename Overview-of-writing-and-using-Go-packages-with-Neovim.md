@@ -1,3 +1,7 @@
+## `godoc`
+
+See http://godoc.org/github.com/myitcv/neovim
+
 ## Overview of the `neovim` package
 
 * All API methods&#42; are supported (in fact `neovim` is in large part code generated from the output of `nvim --api-info`)
