@@ -7,9 +7,18 @@ See http://godoc.org/github.com/myitcv/neovim
 * All API methods<sup>1</sup> are supported (in fact `neovim` is in large part code generated from the output of `nvim --api-info`)
 * Plugins use a `neovim.Client` to communicate with their host Neovim instance
 * This client can be used safely from multiple go-routines
-* Plugins will be compiled into a single plugin host
+* Plugins will be compiled into a single plugin host (see next section)
 
 _<sup>1</sup> with the exception of a couple listed in the [TODO](TODO)_
+
+## Current state of the nation
+
+Two major tasks remain before writing Go plugin packages becomes a reality:
+
+* Code generating wrappers around plugins
+* Code generating a plugin host that once compiled will aggregate all plugins you want to have available in Neovim
+
+
 
 ## Writing a package
 
