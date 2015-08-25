@@ -1,3 +1,11 @@
+# *** THIS IS FOR NOW OUT OF DATE ***
+
+See the [`Example`](https://github.com/myitcv/neovim/tree/master/example) plugin for a brief `README` on how to implement your own Go plugin. This is all still very much work in progress
+
+
+***
+
+
 ## `godoc`
 
 See http://godoc.org/github.com/myitcv/neovim
