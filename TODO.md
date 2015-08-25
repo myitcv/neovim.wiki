@@ -20,5 +20,5 @@ Other items, less critical path but no less important:
   * There will be significant overlap between the code generation of the API and the code generation of the wrappers around plugins (because both are concerned with the mapping of API types `<->` MSGPACK types `<->` Go types
   * Define how error handling will work
   * Implement error handling (currently the plugin host just explodes)
-* [#11](https://github.com/myitcv/neovim/issues/11) Right now we assume `&encoding=utf-8`. As the discussion in [#1250](https://github.com/neovim/neovim/issues/1250) concludes we should either support the different values for `&encoding` or settle on assuming the Neovim API is specified in terms of `utf-8` strings. [This comment](https://github.com/neovim/neovim/issues/1250#issuecomment-134080931) suggests a way forward
+* Right now we assume `&encoding=utf-8`. As the discussion in [#1250](https://github.com/neovim/neovim/issues/1250) concludes we should either support the different values for `&encoding` or settle on assuming the Neovim API is specified in terms of `utf-8` strings. [This comment](https://github.com/neovim/neovim/issues/1250#issuecomment-134080931) suggests a way forward. Captured in [#11](https://github.com/myitcv/neovim/issues/11)
 
