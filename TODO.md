@@ -5,10 +5,7 @@ Critical path items include:
 2. Write a tool that takes a plugin definition (from step 1) and code generates the necessary type and MSGPACK wrappers ([#24](https://github.com/myitcv/neovim/issues/24))
 3. Ensure that the tool from step 2 also generates test skeletons ([#24](https://github.com/myitcv/neovim/issues/24))
 4. Defining the concept of a plugin host for Go plugins (partially captured in [#10](https://github.com/myitcv/neovim/issues/10))
-  * Probably start basic with a plugin host representing the compiled combination of `n` plugin packages
-  * Do these plugin packages need to be namespaced (or equivalent) in some way?
 5. Define how the Go plugin host will interact with Neovim (partially captured in [#10](https://github.com/myitcv/neovim/issues/10))
-  * Refer as a starting point to the [Python provider](https://github.com/neovim/neovim/blob/master/runtime/autoload/provider/python.vim)
 
 Other items, less critical path but no less important:
 
