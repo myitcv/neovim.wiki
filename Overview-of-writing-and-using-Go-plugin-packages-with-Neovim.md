@@ -1,6 +1,6 @@
-# *** THIS IS FOR NOW OUT OF DATE ***
+# *** THIS IS OUT OF DATE ***
 
-See the [`Example`](https://github.com/myitcv/neovim/tree/master/example) plugin for a brief `README` on how to implement your own Go plugin. This is all still very much work in progress
+See the [`Example`](https://github.com/myitcv/neovim/tree/master/example) plugin for a brief `README` on how to implement your own Go plugin. This is all still very much work in progress... Once things stabilise this wiki will be updated
 
 
 ***
