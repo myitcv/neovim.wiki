@@ -1,3 +1,5 @@
+# WIP
+
 Some rough notes on how the Neovim defined concepts of functions, commands and autocommands map to Go plugin specifications.
 
 Here is a table of the options that are supported by remote function, command or autocommand definitions:
