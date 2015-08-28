@@ -1,4 +1,4 @@
-# **WIP**
+# &#42;WIP&#42;
 
 Some rough notes on how the Neovim defined concepts of functions, commands and autocommands map to Go plugin specifications.
 
