@@ -6,6 +6,7 @@ Critical path items include:
 3. Ensure that the tool from step 2 also generates test skeletons ([#24](https://github.com/myitcv/neovim/issues/24))
 4. Defining the concept of a plugin host for Go plugins ([#10](https://github.com/myitcv/neovim/issues/10))
 5. Define how the Go plugin host will interact with Neovim ([#10](https://github.com/myitcv/neovim/issues/10))
+6. Right now we assume `&encoding=utf-8`. As the discussion in [#1250](https://github.com/neovim/neovim/issues/1250) concludes we should either support the different values for `&encoding` or settle on assuming the Neovim API is specified in terms of `utf-8` strings. [This comment](https://github.com/neovim/neovim/issues/1250#issuecomment-134080931) suggests a way forward. ([#11](https://github.com/myitcv/neovim/issues/11))
 
 Other items, less critical path but no less important:
 
@@ -13,4 +14,4 @@ Other items, less critical path but no less important:
   * There will be significant overlap between the code generation of the API and the code generation of the wrappers around plugins (because both are concerned with the mapping of API types `<->` MSGPACK types `<->` Go types
   * Define how error handling will work
   * Implement error handling (currently the plugin host just explodes)
-* Right now we assume `&encoding=utf-8`. As the discussion in [#1250](https://github.com/neovim/neovim/issues/1250) concludes we should either support the different values for `&encoding` or settle on assuming the Neovim API is specified in terms of `utf-8` strings. [This comment](https://github.com/neovim/neovim/issues/1250#issuecomment-134080931) suggests a way forward. ([#11](https://github.com/myitcv/neovim/issues/11))
+
