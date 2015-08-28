@@ -22,13 +22,13 @@ Register|&nbsp;|Y|&nbsp;
 * Functions may optionally be defined to be range-based (`:help func-range`) - _waiting on [#3259](https://github.com/neovim/neovim/pull/3259) for this to be supported_
 * Neovim extends the definition to optionally include an `eval` value ([code reference](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L160))
 
-This means the [`rpcrequest`/`rpcnotify` call](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L159) effectively has the following arguments (using array notation):
+### Option: Range and `eval`
+
+The [`rpcrequest`/`rpcnotify` call](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L159) for a function effectively has the following arguments (using array notation):
 
 ```
 [channel, method, functionArgs, ?range, ?evalResult]
 ```
-
-### Option: Range
 
 If range is specified (for either functions or commands) then its type structure is known (using Go types):
 
@@ -36,8 +36,38 @@ If range is specified (for either functions or commands) then its type structure
 [int64, int64]
 ```
 
-### Option: `eval`
+However an `eval` result can be an arbitrary type. But it will be know to the plugin author. We need to support this.
 
-An `eval` result can be an arbitrary type. But it will be know to the plugin author. 
+Taking a complete example, the following specification for functions is proposed (this naturally extends to commands which also support Range and `eval` options, and autocommands which also support `eval`):
 
-Taking a complete example, the following specification for functions is proposed
+```go
+// Assume we are defining a sync method for the Example plugin
+func (e *Example) DoSomethingSync(r neovim.Range, s string, i int, er EvalResult) (error, error) {
+  ...
+}
+
+// EvalResult implements msgp.Decodable
+type EvalResult struct {
+  S string
+  I int
+}
+```
+
+Point to note:
+
+* The Range opt is implied if the first argument is of type `neovim.Range`
+* The `eval` opt is implied if the last argument implements `msgp.Decodable`
+
+The only slightly counterintuitive thing here is that the `struct` `EvalResult` essentially maps to a Neovim array:
+
+```
+[string, int]
+```
+
+So the following would be a valid `eval` option given the above specification:
+
+```
+{'eval': "['42',42]"}
+```
+
+With this specification the [code generation tool mentioned in #24](https://github.com/myitcv/neovim/issues/24) would be able to automatically define an appropriate wrapper.
