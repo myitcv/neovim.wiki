@@ -36,7 +36,7 @@ If range is specified (for either functions or commands) then its type structure
 [int64, int64]
 ```
 
-However an `eval` result can be an arbitrary type. But it will be know to the plugin author. We need to support this.
+However an `eval` result can be an arbitrary type, but it will be know to the plugin author (the author of the `eval` string). We need to support this.
 
 Taking a complete example, the following specification for functions is proposed (this naturally extends to commands which also support Range and `eval` options, and autocommands which also support `eval`):
 
