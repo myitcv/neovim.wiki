@@ -27,7 +27,7 @@ Register|&nbsp;|Y|&nbsp;
 The [`rpcrequest`/`rpcnotify` call](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L159) for a function effectively has the following arguments (using array notation):
 
 ```
-[channel, method, functionArgs, ?range, ?evalResult]
+channel, method, functionArgs, ?range, ?eval
 ```
 
 If range is specified (for either functions or commands) then its type structure is known (using Go types):
