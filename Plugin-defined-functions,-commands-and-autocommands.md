@@ -42,7 +42,7 @@ Taking a complete example, the following specification for functions is proposed
 
 ```go
 // Assume we are defining a sync method for the Example plugin
-func (e *Example) DoSomethingSync(r neovim.Range, s string, i int, er EvalResult) (error, error) {
+func (e *Example) DoSomethingSync(r neovim.Range, s string, i int, er MyEvalResult) (error, error) {
   ...
 }
 
