@@ -24,19 +24,23 @@ Register|&nbsp;|Y|&nbsp;
 
 ### Option: Range and `eval`
 
+Options Range and `eval` influence the values sent by Neovim in an `rpcrequest`/`rpcnotify`
+
 The [`rpcrequest`/`rpcnotify` call](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L159) for a function effectively has the following arguments (using array notation):
 
 ```
 channel, method, functionArgs, ?range, ?eval
 ```
 
-If range is specified (for either functions or commands) then its type structure is known (using Go types):
+`functionArgs` is an array of values of arbitrary type (but types known to the plugin author)
+
+If range is specified (for either functions or commands) then its type structure is known:
 
 ```
 [int64, int64]
 ```
 
-However an `eval` result can be an arbitrary type, but it will be know to the plugin author (the author of the `eval` string). We need to support this.
+An `eval` result can be an arbitrary type, but it will be know to the plugin author (the author of the `eval` string). We need to support this.
 
 Taking a complete example, the following specification for functions is proposed (this naturally extends to commands which also support Range and `eval` options, and autocommands which also support `eval`):
 
