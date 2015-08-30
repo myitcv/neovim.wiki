@@ -67,7 +67,7 @@ func (e *Example) DoSomethingSync(r neovim.Range, s string, i int, er MyEvalResu
 
 // EvalResult implements msgp.Decodable
 type EvalResult struct {
-  S string
+  S []byte // this will become string once https://github.com/neovim/neovim/issues/1250 is resolved
   I int
 }
 ```
