@@ -72,7 +72,7 @@ type EvalResult struct {
 }
 ```
 
-Point to note:
+Points to note:
 
 * The Range opt is implied if the first argument is of type `neovim.Range`
 * The `eval` opt is implied if the last argument implements `msgp.Decodable`
