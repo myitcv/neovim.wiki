@@ -22,9 +22,17 @@ Register|&nbsp;|Y|&nbsp;
 * Functions may optionally be defined to be range-based (`:help func-range`) - _waiting on [#3259](https://github.com/neovim/neovim/pull/3259) for this to be supported_
 * Neovim extends the definition to optionally include an `eval` value ([code reference](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L160))
 
+### Commands
+
+Notes on commands here
+
+### Autocommands
+
+Notes on autocommands go here
+
 ### Option: Range and `eval`
 
-Options Range and `eval` influence the arguments sent by Neovim to `rpcrequest`/`rpcnotify`. This requires corresponding MSGPACK handlers on the Go plugin side.
+Options Range and `eval` influence the arguments sent by Neovim to `rpcrequest`/`rpcnotify`. This therefore requires corresponding MSGPACK handlers on the Go plugin side.
 
 The [`rpcrequest`/`rpcnotify` call](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L159) for a function effectively has the following arguments (using array notation):
 
