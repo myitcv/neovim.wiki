@@ -24,7 +24,7 @@ Register|&nbsp;|Y|&nbsp;
 
 ### Option: Range and `eval`
 
-Options Range and `eval` influence the values sent by Neovim in an `rpcrequest`/`rpcnotify`
+Options Range and `eval` influence the arguments sent by Neovim to `rpcrequest`/`rpcnotify`. This requires corresponding MSGPACK handlers on the Go plugin side.
 
 The [`rpcrequest`/`rpcnotify` call](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L159) for a function effectively has the following arguments (using array notation):
 
