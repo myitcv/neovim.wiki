@@ -54,6 +54,7 @@ Taking a complete example, the following specification for functions is proposed
 
 ```go
 // Assume we are defining a sync method for the Example plugin
+//neovim:evalresult
 func (e *Example) DoSomethingSync(r neovim.Range, s string, i int, er MyEvalResult) (int, error, error) {
   // This method is:
   //
@@ -74,16 +75,23 @@ type EvalResult struct {
 
 Points to note:
 
+* All types are supported for plugin method parameters and return values as long as they support `msgp.Decodable`
 * The Range opt is implied if the first argument is of type `neovim.Range`
-* The `eval` opt is implied if the last argument implements `msgp.Decodable`
+* The `eval` option is indicated by a `//neovim:evalresult` comment associated with a plugin method; if present, the final parameter will be assumed to be the `eval` result
 
-The only slightly counterintuitive thing here is that the `struct` `EvalResult` essentially maps to a Neovim array:
+### 'Complex' values in Neovim
+
+Via the use of [`msgp`'s tuple directive](https://github.com/tinylib/msgp/wiki/Preprocessor-Directives#tuple), mixed arrays in Neovim can be translated into Go structs. 
+
+Taking the example of `MyEvalResult` from earlier, a Neovim array:
 
 ```
 [string, int]
 ```
 
-So the following would be a valid `eval` option given the above specification:
+can be encoded/decoded to/from a `MyEvalResult` instance.
+
+So the following would be a valid `eval` option given the above plugin method specification:
 
 ```
 {'eval': "['42',42]"}
