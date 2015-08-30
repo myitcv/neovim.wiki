@@ -54,7 +54,7 @@ Taking a complete example, the following specification for functions is proposed
 
 ```go
 // Assume we are defining a sync method for the Example plugin
-//neovim:evalresult
+//neovim:evalopt
 func (e *Example) DoSomethingSync(r neovim.Range, s string, i int, er MyEvalResult) (int, error, error) {
   // This method is:
   //
