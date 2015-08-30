@@ -6,10 +6,10 @@ Here is a table of the options that are supported by remote function, command or
 
 Option|Function|Command|Autocommand
 ------|--------|-------|-----------
-Range|Y|Y|&nbsp;
-Bang|&nbsp;|Y|&nbsp;
-`eval`|Y|Y|Y
-Pattern|&nbsp;|&nbsp;|Y
+[Range](http://neovim.io/doc/user/eval.html#:func-range)|Y|Y|&nbsp;
+[Bang](http://neovim.io/doc/user/map.html#:command-bang)|&nbsp;|Y|&nbsp;
+[`eval`](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L240-L248)|Y|Y|Y
+[Pattern](http://neovim.io/doc/user/autocmd.html#autocmd-patterns)|&nbsp;|&nbsp;|Y
 Complete|&nbsp;|Y|&nbsp;
 `n-args`|&nbsp;|Y|&nbsp;
 Count|&nbsp;|Y|&nbsp;
@@ -26,13 +26,18 @@ Register|&nbsp;|Y|&nbsp;
 
 Notes on commands here
 
+* Neovim extends the definition to optionally include an `eval` value ([code reference](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L160))
+
+
 ### Autocommands
 
 Notes on autocommands go here
 
-### Option: Range and `eval`
+* Neovim extends the definition to optionally include an `eval` value ([code reference](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L160))
 
-Options Range and `eval` influence the arguments sent by Neovim to `rpcrequest`/`rpcnotify`. This therefore requires corresponding MSGPACK handlers on the Go plugin side.
+### Option: Range, Bang and `eval`
+
+Options Range, Bang and `eval` influence the arguments sent by Neovim to `rpcrequest`/`rpcnotify`. This therefore requires corresponding MSGPACK handlers on the Go plugin side.
 
 The [`rpcrequest`/`rpcnotify` call](https://github.com/neovim/neovim/blob/82296510879d6e18036ba45447d348bba41be52e/runtime/autoload/remote/define.vim#L159) for a function effectively has the following arguments (using array notation):
 
