@@ -58,13 +58,18 @@ An `eval` result can be an arbitrary type, but it will be know to the plugin aut
 Taking a complete example, the following specification for functions is proposed (this naturally extends to commands which also support Range and `eval` options, and autocommands which also support `eval`):
 
 ```go
-// Assume we are defining a sync method for the Example plugin
+// our plugin type Example implements neovim.Plugin
+type Example struct {
+  ...
+}
+
+...
+
 //neovim:evalopt
-func (e *Example) DoSomethingSync(r neovim.Range, s string, i int, er MyEvalResult) (int, error, error) {
+func (e *Example) DoSomething(o *neovim.MethodOptionParams, s string, i int, er MyEvalResult) (int, error, error) {
   // This method is:
   //
-  // * synchronous
-  // * expects a range
+  // * synchronous by virtue of (..., error, error) return type
   // * accepts two parameters, a string and integer
   // * expects an `eval` result
   // * returns an integer
@@ -78,11 +83,20 @@ type EvalResult struct {
 }
 ```
 
+The registration of this function complements the definition:
+
+```go
+// newDoSomethingSyncResponder is code generated (see https://github.com/myitcv/neovim/issues/24)
+func (n *Example) Init(c *neovim.Client, l neovim.Logger) error {
+  c.RegisterSyncFunction("DoSomethingSync", n.newDoSomethingSyncResponder, true, true)
+  ...
+}
+```
+
 Points to note:
 
 * All types are supported for plugin method parameters and return values as long as they support `msgp.Decodable`
-* The Range opt is implied if the first argument is of type `neovim.Range`
-* The `eval` option is indicated by a `//neovim:evalresult` comment associated with a plugin method; if present, the final parameter will be assumed to be the `eval` result
+* The `eval` option is indicated by a `//neovim:evalresult` directive associated with a plugin method; this must be matched by a registration with the `eval` parameter set to `true` (is there a way to make this more robust?)
 
 ### 'Complex' values in Neovim
 
